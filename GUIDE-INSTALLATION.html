@@ -51,18 +51,18 @@ details[open] summary{margin-bottom:8px}
 <h1>Installer le wiki de cours sur le serveur de la classe</h1>
 <p class="sous">Pas à pas, pour un conteneur Debian dans Proxmox. Compte une demi-heure la première fois.</p>
 
-<div class="carte ok">
-<p><strong>Code propriétaire de test, déjà actif :</strong> <span class="test">TestWiki2026</span></p>
-<p>Il sert à essayer l'administration (bouton « Espace propriétaire » en haut à droite du site). Il figure dans ce guide : <strong>change-le avant d'ouvrir le wiki aux élèves</strong> (étape 8). Tant que ce n'est pas fait, un bandeau orange te le rappelle dans l'administration.</p>
+<div class="carte warn">
+<p><strong>Aucun code propriétaire personnel n'est fourni avec le projet.</strong></p>
+<p>Lors de la première installation, crée ton propre code avec <code>outils/setup.php</code> (étape 7), puis supprime ce fichier du serveur. Ne publie jamais ton code propriétaire.</p>
 </div>
 
 <h2 style="margin-top:34px">Ce que contient le zip</h2>
 <table>
 <tr><th>Élément</th><th>À quoi il sert</th></tr>
 <tr><td><code>wiki/</code></td><td>Le site. C'est ce dossier qu'on copie sur le serveur.</td></tr>
-<tr><td><code>apercu.html</code></td><td>Le site complet dans le navigateur, sans serveur (double-clic). Les données restent sur ton poste ; code propriétaire de démonstration : <code>TestWiki2026</code>.</td></tr>
+<tr><td><code>apercu.html</code></td><td>Une démonstration dans le navigateur, sans serveur. Les données restent sur ton poste.</td></tr>
 <tr><td><code>exemple-contenu.json</code></td><td>Des cours d'exemple à importer pour voir le site rempli (étape 7).</td></tr>
-<tr><td><code>outils/setup.php</code></td><td>Seulement si tu perds le code propriétaire (voir « Code perdu »).</td></tr>
+<tr><td><code>outils/setup.php</code></td><td>À utiliser lors de la première installation pour définir ton code propriétaire, puis à supprimer du serveur.</td></tr>
 <tr><td><code>GUIDE-INSTALLATION.html</code></td><td>Ce guide.</td></tr>
 </table>
 
@@ -142,7 +142,11 @@ systemctl restart apache2</pre><button type="button">Copier</button></div>
 <h2><span class="n">7</span>Ouvrir le wiki et essayer l'administration</h2>
 <ol>
 <li>Ouvre <code>http://<span class="v-ip">192.168.1.50</span>/wiki/</code>. Le wiki est vide : c'est normal.</li>
-<li>Clique sur <strong>Espace propriétaire</strong> en haut à droite, tape <span class="test">TestWiki2026</span>. Le bouton <strong>Administration</strong> apparaît.</li>
+<li>Avant la première connexion, copie le fichier de configuration sur le serveur :
+<div class="code"><pre>cp /root/wiki-php/outils/setup.php /var/www/html/wiki/
+chown www-data:www-data /var/www/html/wiki/setup.php</pre><button type="button">Copier</button></div>
+Ouvre ensuite <code>http://<span class="v-ip">192.168.1.50</span>/wiki/setup.php</code>, définis un code propriétaire personnel, puis supprime le fichier du serveur avec <code>rm /var/www/html/wiki/setup.php</code>.</li>
+<li>Clique sur <strong>Espace propriétaire</strong> en haut à droite et saisis le code personnel que tu viens de créer. Le bouton <strong>Administration</strong> apparaît.</li>
 <li>Fais le tour des cinq onglets : <strong>Vue d'ensemble</strong> (chiffres, questions à traiter, activité), <strong>Contenu</strong> (ordre, noms, couleurs, déplacement, suppression), <strong>Médias</strong> (images), <strong>Réglages</strong> (relecture, fermeture du wiki pendant un contrôle, personnalisation), <strong>Sécurité</strong> (limites, code, sauvegarde).</li>
 <li>Pour voir le site rempli : <strong>Sécurité</strong> → <strong>Sauvegarde</strong> → <strong>Choisir une sauvegarde</strong> → <code>exemple-contenu.json</code> → <strong>Importer</strong>. Quand tu as fini d'essayer, supprime les trois cours d'exemple (Réseaux, Programmation, Systèmes) dans l'onglet <strong>Contenu</strong>. Le cours « Mode d'emploi du wiki » peut rester : il explique aux élèves comment écrire une leçon.</li>
 </ol>
@@ -168,11 +172,11 @@ systemctl restart apache2</pre><button type="button">Copier</button></div>
 <h2>Mettre le site à jour plus tard</h2>
 <p>Remplace uniquement les fichiers du site : <code>index.html</code>, <code>app.js</code>, <code>style.css</code>, <code>api.php</code>, <code>.htaccess</code> et le dossier <code>fonts/</code>. <strong>Ne touche jamais à <code>data/</code> ni à <code>uploads/</code></strong> : ils contiennent les cours et les images. Pense à recopier <code>index.html</code> aussi : c'est lui qui force les navigateurs à recharger les nouveaux fichiers.</p>
 
-<h2>Code perdu</h2>
-<div class="code"><pre>rm /var/www/html/wiki/data/codes.php
+<h2>Initialiser ou réinitialiser le code propriétaire</h2>
+<div class="code"><pre>rm -f /var/www/html/wiki/data/codes.php
 cp /root/wiki-php/outils/setup.php /var/www/html/wiki/
 chown www-data:www-data /var/www/html/wiki/setup.php</pre><button type="button">Copier</button></div>
-<p>Ouvre aussitôt <code>http://<span class="v-ip">192.168.1.50</span>/wiki/setup.php</code>, choisis un nouveau code, puis supprime la page :</p>
+<p>Ouvre aussitôt <code>http://<span class="v-ip">192.168.1.50</span>/wiki/setup.php</code>, choisis un nouveau code, puis supprime la page. Cette procédure sert à la première installation ou à réinitialiser un code perdu :</p>
 <div class="code"><pre>rm /var/www/html/wiki/setup.php</pre><button type="button">Copier</button></div>
 <p>Les cours ne sont pas touchés : seul le code change.</p>
 
@@ -185,7 +189,7 @@ chown www-data:www-data /var/www/html/wiki/setup.php</pre><button type="button">
 </details>
 <details>
 <summary>Sur un poste Windows avec XAMPP</summary>
-<p>Copie le dossier <code>wiki</code> dans <code>C:\xampp\htdocs\</code>, démarre « Apache » dans le panneau XAMPP, puis ouvre <code>http://localhost/wiki/</code>. Les autres postes y accèdent par <code>http://adresse-du-poste/wiki/</code> (autorise Apache dans le pare-feu Windows). Le code de test fonctionne de la même façon.</p>
+<p>Copie le dossier <code>wiki</code> dans <code>C:\xampp\htdocs\</code>, démarre « Apache » dans le panneau XAMPP, puis ouvre <code>http://localhost/wiki/</code>. Les autres postes y accèdent par <code>http://adresse-du-poste/wiki/</code> (autorise Apache dans le pare-feu Windows). Définis un code personnel avec la procédure de l'étape 7.</p>
 </details>
 <details>
 <summary>Autre hébergeur (OVH, o2switch…)</summary>
