@@ -1,14 +1,14 @@
 WIKI DE COURS D'INFORMATIQUE
 ============================
 
-1. Ouvre GUIDE-INSTALLATION.html (double-clic) : l'installation sur le serveur de la classe, pas à pas.
-2. Code propriétaire de test, déjà actif : TestWiki2026
-   (à changer avant d'ouvrir le wiki aux élèves : Administration > Sécurité)
-3. apercu.html : le site complet dans ton navigateur, sans serveur, pour l'essayer tout de suite.
+1. Consulte GUIDE-INSTALLATION.html pour installer le Wiki sur un serveur PHP.
+2. Lors de la première installation, utilise outils/setup.php pour définir ton propre code propriétaire. Supprime ensuite setup.php du serveur.
+3. apercu.html permet d'essayer une démonstration dans un navigateur, sans serveur PHP.
 
 Contenu du dossier
-  wiki/                  le site, à copier sur le serveur
-  exemple-contenu.json   cours d'exemple à importer depuis Administration > Sécurité
-  outils/setup.php       seulement si tu perds le code propriétaire
-  apercu.html            essai sans serveur
-  GUIDE-INSTALLATION.html  le guide
+  wiki/                    le site à copier sur le serveur
+  exemple-contenu.json     cours d'exemple à importer
+  outils/setup.php         initialisation du code propriétaire
+  apercu.html              démonstration sans serveur
+  GUIDE-INSTALLATION.html  guide d'installation
+  README.md                présentation du projet sur GitHub
