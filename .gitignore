@@ -1,0 +1,12 @@
+# Données générées par le Wiki
+/wiki/data/*.php
+/wiki/data/historique/*.php
+
+# Fichiers envoyés par les utilisateurs
+/wiki/uploads/*
+!/wiki/uploads/index.html
+
+# Fichiers temporaires
+*.log
+.DS_Store
+Thumbs.db
