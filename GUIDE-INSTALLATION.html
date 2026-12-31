@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installer le wiki de cours sur le serveur de la classe</title>
+<style>
+:root{--bg:#eef3f8;--paper:#fff;--ink:#14212e;--mut:#51657a;--line:#d3deea;--st:#2f6496;--onst:#fff;--code:#0f2438;--codet:#dbe7f3;--warn:#fff4dc;--warnb:#e9a23b;--ok:#e3f4ea;--okb:#2f9e6a}
+@media(prefers-color-scheme:dark){:root{--bg:#0b141d;--paper:#12202f;--ink:#e6eef6;--mut:#9ab0c4;--line:#243a4f;--st:#8fb4d9;--onst:#0b141d;--code:#07101a;--codet:#dbe7f3;--warn:#2d2410;--warnb:#d9a441;--ok:#10291d;--okb:#4cc58c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:820px;margin:0 auto;padding:28px 18px 80px}
+h1{margin:0 0 6px;font-size:clamp(26px,5vw,36px);line-height:1.15;letter-spacing:-.01em}
+.sous{margin:0 0 26px;color:var(--mut)}
+h2{margin:46px 0 12px;font-size:23px;line-height:1.25}
+h2 .n{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:10px;font-size:17px;color:var(--onst);background:var(--st);border-radius:50%;vertical-align:2px}
+h3{margin:24px 0 6px;font-size:17px}
+p,ul,ol{margin:0 0 14px}
+li{margin:0 0 6px}
+a{color:var(--st)}
+code,kbd{padding:1px 6px;font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:color-mix(in srgb,var(--st) 12%,transparent);border-radius:6px}
+.carte{padding:16px 20px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.carte.warn{background:var(--warn);border-color:var(--warnb)}
+.carte.ok{background:var(--ok);border-color:var(--okb)}
+.carte>:last-child{margin-bottom:0}
+.code{display:grid;grid-template-columns:1fr auto;grid-template-areas:"lieu bouton" "code code";margin:0 0 16px;background:var(--code);border-radius:12px;overflow:hidden}
+.code .lieu{grid-area:lieu;align-self:center;padding:0 14px;font-size:12.5px;color:#9db3c8}
+.code button{grid-area:bouton;margin:8px 8px 0 0;padding:4px 12px;font:600 12.5px system-ui,sans-serif;color:var(--codet);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:8px;cursor:pointer}
+.code button:hover{background:rgba(255,255,255,.2)}
+.code pre{grid-area:code;margin:0;padding:8px 16px 14px;overflow-x:auto;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--codet);white-space:pre}
+.reglage{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0 0}
+.reglage label{display:block;font-size:13px;color:var(--mut)}
+.reglage input{width:100%;margin-top:4px;padding:9px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px}
+.reglage input:focus-visible,.code button:focus-visible,summary:focus-visible{outline:3px solid var(--st);outline-offset:2px}
+.test{display:inline-block;padding:2px 10px;font:600 15px ui-monospace,Menlo,Consolas,monospace;color:var(--onst);background:var(--st);border-radius:8px}
+table{width:100%;margin:0 0 16px;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:9px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut);background:color-mix(in srgb,var(--st) 8%,var(--paper))}
+tr:last-child td{border-bottom:0}
+details{margin:0 0 10px;padding:12px 18px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+summary{font-weight:600;cursor:pointer}
+details[open] summary{margin-bottom:8px}
+.sommaire{margin:0 0 8px;padding:0;list-style:none;columns:2;column-gap:24px}
+.sommaire li{margin:0 0 4px;break-inside:avoid}
+@media(max-width:560px){.sommaire{columns:1}}
+@media print{.code button,.reglage{display:none}.code{background:#f1f4f8}.code pre{white-space:pre-wrap;color:#000}.code .lieu{color:#444}}
+</style>
+</head>
+<body>
+<main>
+<h1>Installer le wiki de cours sur le serveur de la classe</h1>
+<p class="sous">Pas à pas, pour un conteneur Debian dans Proxmox. Compte une demi-heure la première fois.</p>
+
+<div class="carte ok">
+<p><strong>Code propriétaire de test, déjà actif :</strong> <span class="test">TestWiki2026</span></p>
+<p>Il sert à essayer l'administration (bouton « Espace propriétaire » en haut à droite du site). Il figure dans ce guide : <strong>change-le avant d'ouvrir le wiki aux élèves</strong> (étape 8). Tant que ce n'est pas fait, un bandeau orange te le rappelle dans l'administration.</p>
+</div>
+
+<h2 style="margin-top:34px">Ce que contient le zip</h2>
+<table>
+<tr><th>Élément</th><th>À quoi il sert</th></tr>
+<tr><td><code>wiki/</code></td><td>Le site. C'est ce dossier qu'on copie sur le serveur.</td></tr>
+<tr><td><code>apercu.html</code></td><td>Le site complet dans le navigateur, sans serveur (double-clic). Les données restent sur ton poste ; code propriétaire de démonstration : <code>TestWiki2026</code>.</td></tr>
+<tr><td><code>exemple-contenu.json</code></td><td>Des cours d'exemple à importer pour voir le site rempli (étape 7).</td></tr>
+<tr><td><code>outils/setup.php</code></td><td>Seulement si tu perds le code propriétaire (voir « Code perdu »).</td></tr>
+<tr><td><code>GUIDE-INSTALLATION.html</code></td><td>Ce guide.</td></tr>
+</table>
+
+<div class="carte">
+<p><strong>Remplis ces trois champs : les commandes du guide se mettent à jour toutes seules.</strong></p>
+<div class="reglage">
+<label>Adresse IP du conteneur<input id="v-ip" value="192.168.1.50" inputmode="decimal" autocomplete="off"></label>
+<label>Adresse IP de Proxmox<input id="v-px" value="192.168.1.10" inputmode="decimal" autocomplete="off"></label>
+<label>Numéro du conteneur (ID)<input id="v-ct" value="101" inputmode="numeric" autocomplete="off"></label>
+</div>
+</div>
+
+<h2><span class="n">1</span>Créer le conteneur Debian dans Proxmox</h2>
+<p>Un conteneur (LXC) Debian suffit largement : le wiki ne demande ni base de données ni logiciel lourd. Il prend moins de 100 Mo de mémoire au repos.</p>
+<ol>
+<li>Dans l'interface web de Proxmox, choisis le stockage (souvent <code>local</code>), puis <strong>CT Templates</strong> → <strong>Templates</strong>, et télécharge <code>debian-12-standard</code> (ou <code>debian-13-standard</code> si Proxmox le propose : le guide est identique).</li>
+<li>Clique sur <strong>Create CT</strong> (en haut à droite) et remplis :
+<ul>
+<li><strong>General</strong> : Hostname <code>wiki</code>, un mot de passe root (note-le).</li>
+<li><strong>Template</strong> : le modèle Debian téléchargé.</li>
+<li><strong>Disks</strong> : 4 Go. <strong>CPU</strong> : 1 cœur. <strong>Memory</strong> : 512 Mo.</li>
+<li><strong>Network</strong> : bridge <code>vmbr0</code>, IPv4 en <strong>Static</strong> (par exemple <code>192.168.1.50/24</code> avec la passerelle de ton réseau). Une adresse fixe évite que le lien donné aux élèves change. Si l'école gère les adresses par DHCP, demande une réservation pour ce conteneur.</li>
+</ul></li>
+<li>Termine l'assistant en cochant <strong>Start after created</strong>. Puis, dans le conteneur, onglet <strong>Options</strong> → <strong>Start at boot</strong> : Oui.</li>
+</ol>
+
+<h2><span class="n">2</span>Ouvrir la console du conteneur</h2>
+<p>Dans Proxmox : clique sur le conteneur → <strong>Console</strong>. Connecte-toi avec <code>root</code> et le mot de passe choisi. Toutes les commandes des étapes 3 à 5 se tapent dans cette console (le bouton « Copier » recopie la commande, puis clic droit → Coller).</p>
+
+<h2><span class="n">3</span>Installer Apache et PHP</h2>
+<div class="code"><pre>apt update
+apt install -y apache2 php libapache2-mod-php php-mbstring unzip</pre><button type="button">Copier</button></div>
+<p>Vérifie que tout est installé et que le serveur répond :</p>
+<div class="code"><pre>php -v
+hostname -I</pre><button type="button">Copier</button></div>
+<p><code>php -v</code> doit afficher une version 8.x. <code>hostname -I</code> donne l'adresse IP du conteneur. Depuis un autre ordinateur du réseau, ouvre <code>http://<span class="v-ip">192.168.1.50</span>/</code> : la page « Apache2 Debian Default Page » prouve que le serveur est joignable.</p>
+
+<h2><span class="n">4</span>Envoyer le site dans le conteneur</h2>
+<p>Choisis <strong>une</strong> des deux méthodes pour déposer <code>wiki-php.zip</code> dans le conteneur.</p>
+
+<h3>Méthode A : par le shell de Proxmox (recommandée)</h3>
+<p>1. Sur ton PC Windows (ou Mac, Linux), dans un terminal ouvert dans le dossier du zip :</p>
+<div class="code"><span class="lieu">Sur ton PC</span><pre>scp wiki-php.zip root@<span class="v-px">192.168.1.10</span>:/tmp/</pre><button type="button">Copier</button></div>
+<p>2. Dans Proxmox, clique sur ton serveur (le nœud) → <strong>Shell</strong>, puis :</p>
+<div class="code"><span class="lieu">Dans le shell de Proxmox (pas dans le conteneur)</span><pre>pct push <span class="v-ct">101</span> /tmp/wiki-php.zip /root/wiki-php.zip</pre><button type="button">Copier</button></div>
+
+<h3>Méthode B : avec WinSCP (si tu préfères glisser-déposer)</h3>
+<p>Debian refuse par défaut la connexion de <code>root</code> par mot de passe. Dans la console du conteneur :</p>
+<div class="code"><pre>apt install -y openssh-server
+sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin yes/' /etc/ssh/sshd_config
+systemctl restart ssh</pre><button type="button">Copier</button></div>
+<p>Dans WinSCP : protocole SFTP, hôte <code><span class="v-ip">192.168.1.50</span></code>, utilisateur <code>root</code>, ton mot de passe. Glisse <code>wiki-php.zip</code> dans <code>/root</code>. Ensuite, remets la sécurité par défaut :</p>
+<div class="code"><pre>sed -i 's/^PermitRootLogin.*/PermitRootLogin prohibit-password/' /etc/ssh/sshd_config
+systemctl restart ssh</pre><button type="button">Copier</button></div>
+
+<h3>Puis, dans la console du conteneur : installer le site</h3>
+<div class="code"><pre>cd /root
+unzip wiki-php.zip
+cp -r wiki-php/wiki /var/www/html/
+chown -R www-data:www-data /var/www/html/wiki</pre><button type="button">Copier</button></div>
+<p>La dernière ligne donne au serveur web le droit d'écrire dans <code>data/</code> (les cours) et <code>uploads/</code> (les images).</p>
+
+<h2><span class="n">5</span>Activer la compression et la protection (recommandé)</h2>
+<p>Le site contient un fichier <code>.htaccess</code> qui accélère l'affichage (compression, cache), ajoute des protections et interdit la lecture directe du dossier <code>data/</code>. Apache ne le lit que si on l'y autorise :</p>
+<div class="code"><pre>a2enmod expires headers deflate
+sed -i '/&lt;Directory \/var\/www\/&gt;/,/&lt;\/Directory&gt;/ s/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf
+apache2ctl -t
+systemctl restart apache2</pre><button type="button">Copier</button></div>
+<p><code>apache2ctl -t</code> doit répondre <code>Syntax OK</code>. Cette étape est facultative : sans elle le site fonctionne, mais en plus lent à charger.</p>
+
+<h2><span class="n">6</span>Vérifier l'installation</h2>
+<p>Depuis un ordinateur du réseau, ouvre :</p>
+<div class="code"><pre>http://<span class="v-ip">192.168.1.50</span>/wiki/test.php</pre><button type="button">Copier</button></div>
+<p>Chaque ligne doit se terminer par <strong>OK</strong>. Si « Dossier data/ » ou « uploads/ » indique <em>NON modifiable</em>, relance la commande <code>chown</code> de l'étape 4. Quand tout est bon, supprime la page de test :</p>
+<div class="code"><pre>rm /var/www/html/wiki/test.php</pre><button type="button">Copier</button></div>
+
+<h2><span class="n">7</span>Ouvrir le wiki et essayer l'administration</h2>
+<ol>
+<li>Ouvre <code>http://<span class="v-ip">192.168.1.50</span>/wiki/</code>. Le wiki est vide : c'est normal.</li>
+<li>Clique sur <strong>Espace propriétaire</strong> en haut à droite, tape <span class="test">TestWiki2026</span>. Le bouton <strong>Administration</strong> apparaît.</li>
+<li>Fais le tour des cinq onglets : <strong>Vue d'ensemble</strong> (chiffres, questions à traiter, activité), <strong>Contenu</strong> (ordre, noms, couleurs, déplacement, suppression), <strong>Médias</strong> (images), <strong>Réglages</strong> (relecture, fermeture du wiki pendant un contrôle, personnalisation), <strong>Sécurité</strong> (limites, code, sauvegarde).</li>
+<li>Pour voir le site rempli : <strong>Sécurité</strong> → <strong>Sauvegarde</strong> → <strong>Choisir une sauvegarde</strong> → <code>exemple-contenu.json</code> → <strong>Importer</strong>. Quand tu as fini d'essayer, supprime les trois cours d'exemple (Réseaux, Programmation, Systèmes) dans l'onglet <strong>Contenu</strong>. Le cours « Mode d'emploi du wiki » peut rester : il explique aux élèves comment écrire une leçon.</li>
+</ol>
+<div class="carte">
+<p><strong>Ce que voient et peuvent faire les élèves, sans code :</strong> lire tous les cours, chercher, créer un cours ou une leçon en écrivant seulement leur nom, modifier une leçon, consulter la version précédente et la remettre en place, poser une question. Rien n'est jamais écrasé : le wiki garde la version précédente de chaque leçon et, si deux élèves modifient la même leçon en même temps, il leur propose de garder les deux versions.</p>
+</div>
+
+<h2><span class="n">8</span>Changer le code propriétaire</h2>
+<p><strong>Administration → Sécurité → Code propriétaire.</strong> Tape le nouveau code deux fois (8 à 72 caractères), puis <strong>Changer le code</strong>. Le bandeau orange disparaît. Note le code dans un endroit sûr : il n'est enregistré que sous forme chiffrée, personne ne peut le relire (voir « Code perdu » si tu l'oublies).</p>
+
+<h2><span class="n">9</span>Donner l'adresse aux élèves</h2>
+<p>L'adresse du wiki est <code>http://<span class="v-ip">192.168.1.50</span>/wiki/</code>. Aucun compte ni cookie : chaque poste ouvre simplement la page. Pour que les élèves n'aient que l'adresse IP à taper, fais rediriger la page d'accueil du serveur vers le wiki :</p>
+<div class="code"><pre>echo '&lt;meta http-equiv="refresh" content="0;url=/wiki/"&gt;' &gt; /var/www/html/index.html</pre><button type="button">Copier</button></div>
+<p>Si le réseau de l'école a un serveur de noms (DNS), demande un nom facile comme <code>wiki.ecole.lan</code> qui pointe vers l'adresse du conteneur. Les élèves peuvent aussi mettre la page en favori.</p>
+
+<h2>Sauvegardes</h2>
+<ul>
+<li><strong>Proxmox</strong> (la plus complète) : Datacenter → <strong>Backup</strong> → <strong>Add</strong>, choisis le conteneur et une fréquence (par exemple chaque nuit). Pour une sauvegarde immédiate : conteneur → <strong>Backup</strong> → <strong>Backup now</strong>.</li>
+<li><strong>Depuis le wiki</strong> : Administration → Sécurité → <strong>Télécharger la sauvegarde (JSON)</strong> : un fichier avec tous les cours, versions et questions, que tu peux réimporter.</li>
+<li><strong>Automatique</strong> : à chaque enregistrement, le wiki garde l'état précédent dans <code>data/historique/</code> (60 par défaut, réglable). Une suppression par erreur se rattrape en y retrouvant le dernier bon fichier.</li>
+</ul>
+
+<h2>Mettre le site à jour plus tard</h2>
+<p>Remplace uniquement les fichiers du site : <code>index.html</code>, <code>app.js</code>, <code>style.css</code>, <code>api.php</code>, <code>.htaccess</code> et le dossier <code>fonts/</code>. <strong>Ne touche jamais à <code>data/</code> ni à <code>uploads/</code></strong> : ils contiennent les cours et les images. Pense à recopier <code>index.html</code> aussi : c'est lui qui force les navigateurs à recharger les nouveaux fichiers.</p>
+
+<h2>Code perdu</h2>
+<div class="code"><pre>rm /var/www/html/wiki/data/codes.php
+cp /root/wiki-php/outils/setup.php /var/www/html/wiki/
+chown www-data:www-data /var/www/html/wiki/setup.php</pre><button type="button">Copier</button></div>
+<p>Ouvre aussitôt <code>http://<span class="v-ip">192.168.1.50</span>/wiki/setup.php</code>, choisis un nouveau code, puis supprime la page :</p>
+<div class="code"><pre>rm /var/www/html/wiki/setup.php</pre><button type="button">Copier</button></div>
+<p>Les cours ne sont pas touchés : seul le code change.</p>
+
+<h2>Variantes</h2>
+<details>
+<summary>Tester rapidement sans Apache</summary>
+<p>PHP embarque un petit serveur de test. Dans le conteneur :</p>
+<div class="code"><pre>cd /var/www/html &amp;&amp; php -S 0.0.0.0:8080</pre><button type="button">Copier</button></div>
+<p>Le wiki répond alors sur <code>http://<span class="v-ip">192.168.1.50</span>:8080/wiki/</code> tant que la console reste ouverte (arrêt avec Ctrl+C). Pour la durée, préfère Apache.</p>
+</details>
+<details>
+<summary>Sur un poste Windows avec XAMPP</summary>
+<p>Copie le dossier <code>wiki</code> dans <code>C:\xampp\htdocs\</code>, démarre « Apache » dans le panneau XAMPP, puis ouvre <code>http://localhost/wiki/</code>. Les autres postes y accèdent par <code>http://adresse-du-poste/wiki/</code> (autorise Apache dans le pare-feu Windows). Le code de test fonctionne de la même façon.</p>
+</details>
+<details>
+<summary>Autre hébergeur (OVH, o2switch…)</summary>
+<p>Envoie le dossier <code>wiki</code> par FTP dans <code>www/</code> (PHP 7.2 ou plus). Si la page <code>test.php</code> signale « NON modifiable », donne les droits 775 (ou 777) à <code>data/</code>, <code>data/historique/</code> et <code>uploads/</code> dans ton client FTP. Sur Internet, mets le site en HTTPS.</p>
+</details>
+
+<h2>Dépannage</h2>
+<details>
+<summary>Page blanche, ou message « Serveur injoignable »</summary>
+<p>Regarde les dernières erreurs d'Apache :</p>
+<div class="code"><pre>tail -n 30 /var/log/apache2/error.log</pre><button type="button">Copier</button></div>
+</details>
+<details>
+<summary>« Le dossier data/ n'est pas modifiable »</summary>
+<div class="code"><pre>chown -R www-data:www-data /var/www/html/wiki
+chmod -R u+rwX /var/www/html/wiki</pre><button type="button">Copier</button></div>
+</details>
+<details>
+<summary>Erreur 500 juste après l'étape 5</summary>
+<p>Un module Apache manque. Relance <code>a2enmod expires headers deflate</code> puis <code>systemctl restart apache2</code>. En dernier recours, supprime <code>/var/www/html/wiki/.htaccess</code> : le site fonctionne sans.</p>
+</details>
+<details>
+<summary>Le wiki ne s'ouvre pas depuis un autre ordinateur</summary>
+<p>Vérifie dans l'ordre : l'adresse donnée par <code>hostname -I</code> ; <code>systemctl status apache2</code> (doit être « active ») ; le pare-feu de Proxmox (conteneur → <strong>Firewall</strong>) qui ne doit pas bloquer le port 80 ; et que le PC est bien sur le même réseau que le conteneur.</p>
+</details>
+<details>
+<summary>« Code incorrect » alors que le code est bon</summary>
+<p>Après plusieurs essais faux (5 par défaut), le serveur bloque l'adresse du poste pendant 10 minutes. Attends, ou règle ces valeurs dans Administration → Sécurité.</p>
+</details>
+<details>
+<summary>Une image est refusée</summary>
+<p>Les images sont limitées à 2 Mo (PNG, JPEG, GIF ou WebP). Réduis-la avec n'importe quel logiciel de dessin, ou envoie-la en JPEG.</p>
+</details>
+
+<h2>Refaire l'audit Lighthouse</h2>
+<p>Dans Chrome ou Edge, ouvre le wiki, appuie sur <kbd>F12</kbd>, onglet <strong>Lighthouse</strong>, choisis « Mobile » puis <strong>Analyze page load</strong>. Une seule ligne ne sera pas verte : « Uses HTTPS ». C'est normal sur un réseau de classe en HTTP simple (le site avertit d'ailleurs le propriétaire dans l'administration).</p>
+<p>Mesures faites avant livraison avec un navigateur automatisé (téléphone simulé, connexion 4G lente, processeur ralenti ×4) : premier affichage ≈ 0,8 s, plus grand élément affiché ≈ 1,5 s, décalage de mise en page 0,003, blocage du fil principal ≈ 20 ms, aucune erreur dans la console, aucun défaut de contraste ni de nom accessible détecté sur l'accueil, une leçon, l'éditeur et l'administration, en clair comme en sombre. Ce sont des mesures maison, pas celles de Lighthouse lui-même : refais le test sur ton réseau pour avoir la note officielle.</p>
+
+<p style="margin-top:40px;color:var(--mut);font-size:14px">Le site n'utilise ni cookie, ni service extérieur, ni police en ligne. Les seules données gardées dans le navigateur sont le thème clair ou sombre, l'état du menu et le brouillon d'une leçon en cours d'écriture. Le nom de l'auteur n'est jamais mémorisé.</p>
+</main>
+<script>
+(function () {
+  var champs = { 'v-ip': document.getElementById('v-ip'), 'v-px': document.getElementById('v-px'), 'v-ct': document.getElementById('v-ct') };
+  function maj() {
+    Object.keys(champs).forEach(function (k) {
+      var v = champs[k].value.trim() || champs[k].placeholder || '…';
+      Array.prototype.forEach.call(document.querySelectorAll('.' + k), function (e) { e.textContent = v; });
+    });
+  }
+  Object.keys(champs).forEach(function (k) { champs[k].addEventListener('input', maj); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.code button') : null;
+    if (!b) return;
+    var texte = b.parentNode.querySelector('pre').textContent;
+    var fait = function () { b.textContent = 'Copié'; setTimeout(function () { b.textContent = 'Copier'; }, 1500); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texte).then(fait, function () {});
+    else {
+      var t = document.createElement('textarea'); t.value = texte; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); fait(); } catch (x) {}
+      document.body.removeChild(t);
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+{
+ "cours": [
+  {
+   "id": "mode-emploi",
+   "titre": "Mode d'emploi du wiki",
+   "couleur": 4,
+   "par": "Exemple",
+   "date": 1796576283,
+   "lecons": [
+    {
+     "id": "bienvenue-sur-le-wiki-1a2b",
+     "titre": "Bienvenue sur le wiki",
+     "texte": "Ce wiki rassemble les cours d'informatique de la classe. Tout le monde peut les lire, sans code ni compte.\n\n## Lire un cours\n- Choisis un cours dans le menu de gauche, puis une leçon.\n- La barre de recherche de l'accueil cherche un mot dans les titres et dans le texte des leçons.\n- Sous chaque leçon, le bouton d'impression prépare une version propre pour le papier.\n\n## Écrire une leçon\n1. Clique sur « Ajouter une leçon » sous le cours voulu.\n2. Écris ton nom (obligatoire : il s'affiche avec la leçon), un titre et le texte.\n3. Clique sur « Enregistrer ».\n\n> [info] Il n'y a pas de compte : ton nom sert seulement à savoir qui a écrit quoi.\n\n## Rien ne se perd\nQuand tu modifies une leçon, la version précédente est gardée : le bouton « Version précédente » l'affiche et permet de la remettre en place.\n\nSi deux personnes modifient la même leçon en même temps, le wiki ne supprime rien. Il propose de **garder les deux versions** (la tienne devient une leçon à côté), de **remplacer** l'autre ou de **revenir** à ton texte pour le recopier.\n\n## Poser une question\nSous chaque leçon, le bouton « Poser une question » permet d'écrire sa question avec son nom. Le professeur y répond sous la leçon.\n\n> [astuce] Pour créer un nouveau cours, utilise le bouton « Nouveau cours » en bas du menu et écris ton nom.",
+     "par": "Exemple",
+     "date": 1796576283,
+     "niveau": "debutant",
+     "police": "",
+     "taille": "",
+     "cree": 1796576283,
+     "auteur": "Exemple",
+     "rev": 1
+    },
+    {
+     "id": "mettre-en-forme-une-lecon-3c4d",
+     "titre": "Mettre en forme une leçon",
+     "texte": "La barre d'outils au-dessus du texte insère la mise en forme à ta place. Voici ce que le wiki sait afficher, avec ce qu'il faut écrire.\n\n## Texte\nUn mot en **gras**, en *italique*, ~~barré~~, __souligné__, ou une commande dans le texte comme `ls -la`.\n\n```markdown\n**gras**, *italique*, ~~barré~~, __souligné__, `code`\n```\n\n## Titres et listes\nUn titre de section commence par deux dièses, un sous-titre par trois. Une liste commence par un tiret, une liste numérotée par « 1. ».\n\n```markdown\n## Titre de section\n### Sous-titre\n- un élément\n1. une étape\n```\n\n## Bloc de code\nUn bloc s'ouvre et se ferme par une ligne de trois accents graves. Après les premiers, on écrit le langage (python, bash, sql, html…) puis, si on veut, un nom de fichier. Le bouton Copier récupère le code d'un clic.\n\n```python bonjour.py\nnom = \"Ada\"\nprint(\"Bonjour\", nom)\n```\n\n## Commande à copier\nUne ligne qui commence par deux arobases devient une commande avec un bouton Copier :\n\n@@ sudo apt update\n\n## Encadrés\n```markdown\n> [info] Une information utile.\n> [astuce] Un conseil.\n> [attention] Un point de vigilance.\n> [danger] Ce qui peut casser quelque chose.\n```\n\n> [info] Une information utile.\n\n> [astuce] Un conseil.\n\n> [attention] Un point de vigilance.\n\n> [danger] Ce qui peut casser quelque chose.\n\n## Tableau\n```markdown\n| Couche | Exemple |\n| --- | --- |\n| Réseau | IP |\n| Transport | TCP |\n```\n\n| Couche | Exemple |\n| --- | --- |\n| Réseau | IP |\n| Transport | TCP |\n\n## Question de quiz\n```markdown\n?? Quelle commande affiche le dossier courant ?\n- [ ] cd\n- [x] pwd\n- [ ] rm\n```\n\n?? Quelle commande affiche le dossier courant ?\n- [ ] cd\n- [x] pwd\n- [ ] rm\n\n## Images\nLes images sont envoyées sur le wiki par le professeur (Administration, onglet Médias). Il te donne alors une ligne à coller seule dans ta leçon.",
+     "par": "Exemple",
+     "date": 1796576883,
+     "niveau": "debutant",
+     "police": "",
+     "taille": "",
+     "cree": 1796576883,
+     "auteur": "Exemple",
+     "rev": 1
+    }
+   ]
+  },
+  {
+   "id": "reseaux",
+   "titre": "Réseaux",
+   "couleur": 1,
+   "par": "Exemple",
+   "date": 1796489883,
+   "lecons": [
+    {
+     "id": "modele-osi-5e6f",
+     "titre": "Le modèle OSI",
+     "texte": "Le modèle OSI découpe une communication réseau en sept couches. Chaque couche dialogue avec ses voisines.\n\n## Les sept couches\n1. Physique : bits sur le câble ou l'onde\n2. Liaison : trames et adresses MAC\n3. Réseau : paquets et adresses IP\n4. Transport : TCP, UDP et ports\n5. Session : ouverture et suivi des échanges\n6. Présentation : encodage et chiffrement\n7. Application : HTTP, DNS, SSH\n\n> [info] En pratique, on utilise surtout le modèle TCP/IP à quatre couches.\n\n?? Quelle couche gère les adresses IP ?\n- [ ] Liaison\n- [x] Réseau\n- [ ] Transport",
+     "par": "Exemple",
+     "date": 1796738283,
+     "niveau": "debutant",
+     "police": "",
+     "taille": "",
+     "cree": 1796489883,
+     "auteur": "Exemple",
+     "rev": 2
+    }
+   ]
+  },
+  {
+   "id": "programmation",
+   "titre": "Programmation",
+   "couleur": 3,
+   "par": "Exemple",
+   "date": 1796403483,
+   "lecons": [
+    {
+     "id": "variables-python-7a8b",
+     "titre": "Variables en Python",
+     "texte": "Une variable associe un nom à une valeur. Python déduit le type au moment de l'affectation.\n\n## Affecter et afficher\n```python variables.py\nnom = \"Ada\"\nage = 36\nprint(nom, age)\n```\n\n## Types courants\n- `int` : nombres entiers\n- `str` : texte\n- `float` : nombres décimaux\n- `bool` : vrai ou faux\n\n?? Quel type a la valeur 3.14 ?\n- [ ] int\n- [x] float\n- [ ] str",
+     "par": "Exemple",
+     "date": 1796403483,
+     "niveau": "debutant",
+     "police": "",
+     "taille": "",
+     "cree": 1796403483,
+     "auteur": "Exemple",
+     "rev": 1
+    },
+    {
+     "id": "requetes-sql-9c0d",
+     "titre": "Requêtes SQL de base",
+     "texte": "SQL interroge une base de données. Une requête **SELECT** choisit des colonnes dans une table.\n\n## Une première requête\n```sql\nSELECT nom, age FROM eleves WHERE age >= 16 ORDER BY nom;\n```\n\n## Les clauses\n| Clause | Rôle |\n| --- | --- |\n| SELECT | colonnes à afficher |\n| FROM | table interrogée |\n| WHERE | filtre sur les lignes |\n| ORDER BY | tri du résultat |",
+     "par": "Exemple",
+     "date": 1796404383,
+     "niveau": "intermediaire",
+     "police": "",
+     "taille": "",
+     "cree": 1796404383,
+     "auteur": "Exemple",
+     "rev": 1
+    }
+   ]
+  },
+  {
+   "id": "systemes",
+   "titre": "Systèmes",
+   "couleur": 0,
+   "par": "Exemple",
+   "date": 1796317083,
+   "lecons": [
+    {
+     "id": "commandes-linux-1e2f",
+     "titre": "Commandes Linux de base",
+     "texte": "Le terminal permet de naviguer dans les dossiers et d'agir sur les fichiers avec quelques commandes.\n\n## Naviguer\n```bash\npwd\nls -la\ncd /var/www\n```\n\n## Mettre à jour Debian\n@@ sudo apt update && sudo apt upgrade -y\n\n> [attention] `rm` supprime définitivement : il n'existe aucune corbeille dans le terminal.",
+     "par": "Exemple",
+     "date": 1796317083,
+     "niveau": "debutant",
+     "police": "",
+     "taille": "",
+     "cree": 1796317083,
+     "auteur": "Exemple",
+     "rev": 1
+    }
+   ]
+  }
+ ],
+ "versions": {
+  "modele-osi-5e6f": [
+   {
+    "titre": "Le modèle OSI",
+    "texte": "Le modèle OSI découpe une communication réseau en 7 couches. Chaque couche dialogue avec ses voisines.\n\n## Les 7 couches\n1. Physique : bits sur le câble ou l'onde\n2. Liaison : trames et adresses MAC\n3. Réseau : paquets et adresses IP\n4. Transport : TCP, UDP et ports\n5. Session : ouverture et suivi des échanges\n6. Présentation : encodage et chiffrement\n7. Application : HTTP, DNS, SSH\n\n> [info] En pratique, on utilise surtout le modèle TCP/IP à quatre couches.\n\n?? Quelle couche gère les adresses IP ?\n- [ ] Liaison\n- [x] Réseau\n- [ ] Transport",
+    "par": "Exemple",
+    "date": 1796489883
+   }
+  ]
+ },
+ "questions": {}
+}
