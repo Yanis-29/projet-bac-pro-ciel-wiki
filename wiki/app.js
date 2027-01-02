@@ -352,7 +352,7 @@
     if (l.auteur && l.cree) return '<p class="meta">Créée par ' + esc(l.auteur) + ', le ' + date(l.cree) + ((l.rev || 0) > 1 && modif ? ' \u00b7 ' + modif : '') + '</p>';
     return modif ? '<p class="meta">' + modif + '</p>' : '';
   };
-  // La version précédente d'une leçon (la deuxième version gardée à chaque enregistrement), lisible et restaurable par tous
+  // La version précédente est lisible par tous ; sa restauration est réservée au propriétaire.
   async function versionPrec(x) {
     let v;
     try {
@@ -362,15 +362,17 @@
     } catch (e) { await info('Serveur injoignable.'); return; }
     doc.innerHTML = '<div class="prop warn" role="status"><p><strong>Version précédente</strong>' + (v.par ? ', écrite par ' + esc(v.par) : '') + (v.date ? ', le ' + date(v.date) + ' à ' + heure(v.date) : '') + '</p>' +
       '<p>Ce n\u2019est pas la version en ligne. Si tu la restaures, la version actuelle devient à son tour la version précédente : tu peux toujours revenir en arrière.</p>' +
-      '<div class="actions"><button type="button" id="pret">Voir la version actuelle</button><button type="button" id="prest" class="pri">Restaurer cette version</button></div></div>' +
+      '<div class="actions"><button type="button" id="pret">Voir la version actuelle</button>' + (role() === 'admin' ? '<button type="button" id="prest" class="pri">Restaurer cette version</button>' : '') + '</div></div>' +
       '<h1>' + esc(v.titre) + '</h1><div class="corps' + classesCorps(x.l) + '">' + md(v.texte) + '</div>';
     pager.innerHTML = '';
     scrollTo(0, 0);
     $('#pret').onclick = () => show();
-    $('#prest').onclick = async () => {
-      const nom = await demanderNom('Pour restaurer cette version, écris ton nom');
-      if (nom && await api('restaurer', { cours: x.c.id, id: x.l.id, v: v.v, par: nom })) { toast('Version restaurée'); go('#/' + x.c.id + '/' + x.l.id); }
-    };
+    if (role() === 'admin') {
+      $('#prest').onclick = async () => {
+        const nom = await demanderNom('Pour restaurer cette version, écris ton nom');
+        if (nom && await api('restaurer', { cours: x.c.id, id: x.l.id, v: v.v, par: nom })) { toast('Version restaurée'); go('#/' + x.c.id + '/' + x.l.id); }
+      };
+    }
   }
 
   function show(garder) {
