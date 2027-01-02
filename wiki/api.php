@@ -82,7 +82,7 @@ function reglages($d) {
     $prog = [];
     if (isset($r['programme']) && is_array($r['programme'])) { foreach ($r['programme'] as $x) { $g = is_array($x) ? regle($x) : null; if ($g) $prog[] = $g; } }
     return [
-        'relecture' => !empty($r['relecture']),
+        'relecture' => isset($r['relecture']) ? !empty($r['relecture']) : true,
         'limites' => [
             'essais' => borne(isset($l['essais']) ? $l['essais'] : 5, 3, 20),
             'fenetre' => borne(isset($l['fenetre']) ? $l['fenetre'] : 10, 1, 120),
@@ -239,7 +239,7 @@ function rythme($f, $ip, $max) {
     ecrirej($f, $h);
 }
 // Actions ouvertes à tous : un nom suffit. Toutes les autres demandent le code propriétaire.
-const PUBLIQUES = ['lecon', 'cours', 'question', 'restaurer'];
+const PUBLIQUES = ['lecon', 'cours', 'question'];
 
 $dir = __DIR__ . '/data';
 $fichier = $dir . '/cours.php';
@@ -258,10 +258,21 @@ if ($action === 'precedente') {
 }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') repondre(405, ['erreur' => 'Méthode non autorisée']);
 
+// Les écritures JSON ne doivent pas être déclenchables par un formulaire HTML intersite.
+$type = strtolower(trim(explode(';', isset($_SERVER['CONTENT_TYPE']) ? $_SERVER['CONTENT_TYPE'] : '')[0]));
+if ($action === 'televerser') {
+    if ($type !== 'multipart/form-data') repondre(415, ['erreur' => 'Type de contenu non autorisé']);
+} elseif ($type !== 'application/json') {
+    repondre(415, ['erreur' => 'Cette API attend du JSON.']);
+}
+if (isset($_SERVER['HTTP_SEC_FETCH_SITE']) && $_SERVER['HTTP_SEC_FETCH_SITE'] === 'cross-site') {
+    repondre(403, ['erreur' => 'Origine de requête refusée.']);
+}
+
 $brut = file_get_contents('php://input');
 if (strlen($brut) > 3000000) repondre(413, ['erreur' => 'Données trop volumineuses']);
 $b = json_decode($brut, true);
-if (!is_array($b) && !empty($_POST)) $b = $_POST;   // envoi de fichier (multipart)
+if ($action === 'televerser' && !is_array($b) && !empty($_POST)) $b = $_POST;
 if (!is_array($b)) repondre(400, ['erreur' => 'Requête invalide']);
 $ip = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '?';
 
@@ -288,9 +299,9 @@ if ($action === 'vue') {
 
 $codes = lirej($dir . '/codes.php', null);
 if (!isset($codes['admin'])) repondre(500, ['erreur' => 'Code propriétaire non défini : copie outils/setup.php dans le dossier du site, puis ouvre-le dans le navigateur.']);
-if (!is_dir($dir . '/historique')) @mkdir($dir . '/historique', 0777, true);
+if (!is_dir($dir . '/historique')) @mkdir($dir . '/historique', 0750, true);
 if (!is_writable($dir) || !is_writable($dir . '/historique')) {
-    repondre(500, ['erreur' => "Le dossier data/ n'est pas modifiable : exécute chmod -R 777 data sur le serveur."]);
+    repondre(500, ['erreur' => "Le dossier data/ ou historique/ n'est pas modifiable : vérifie que le compte PHP possède les droits d'écriture."]);
 }
 $verrou = fopen($dir . '/.verrou', 'c');
 flock($verrou, LOCK_EX);
@@ -323,7 +334,7 @@ if ($code === '') {
 
 if ($action === 'moi') repondre(200, ['role' => $role]);
 if ($action === 'lire') repondre(200, ['data' => donnees($d, $role), 'role' => $role]);
-$admin_seul = ['suppr', 'fermer', 'valider', 'ordre', 'renommer', 'couleur', 'deplacer', 'parametres', 'codes', 'importer', 'televerser', 'supprimg', 'reponse', 'supprq'];
+$admin_seul = ['suppr', 'fermer', 'valider', 'ordre', 'renommer', 'couleur', 'deplacer', 'parametres', 'codes', 'importer', 'televerser', 'supprimg', 'reponse', 'supprq', 'restaurer'];
 if (in_array($action, $admin_seul, true) && $role !== 'admin') {
     repondre(403, ['erreur' => 'Réservé au propriétaire : clique « Espace propriétaire » et entre le code.']);
 }
@@ -488,8 +499,8 @@ if ($action === 'cours') {
     if (defined('IMAGETYPE_WEBP')) $types[IMAGETYPE_WEBP] = 'webp';
     if (!$inf || !isset($types[$inf[2]])) repondre(400, ['erreur' => 'Format non pris en charge (PNG, JPEG, GIF ou WebP)']);
     $rep = __DIR__ . '/uploads';
-    if (!is_dir($rep)) @mkdir($rep, 0777, true);
-    if (!is_writable($rep)) repondre(500, ['erreur' => "Le dossier uploads/ n'est pas modifiable : exécute chmod -R 777 uploads sur le serveur."]);
+    if (!is_dir($rep)) @mkdir($rep, 0750, true);
+    if (!is_writable($rep)) repondre(500, ['erreur' => "Le dossier uploads/ n'est pas modifiable : vérifie que le compte PHP possède les droits d'écriture."]);
     $nom = bin2hex(random_bytes(8)) . '.' . $types[$inf[2]];
     if (!move_uploaded_file($f['tmp_name'], $rep . '/' . $nom)) repondre(500, ['erreur' => "Échec de l'enregistrement de l'image"]);
     repondre(200, ['data' => donnees($d, $role), 'fichier' => 'uploads/' . $nom, 'role' => $role]);
