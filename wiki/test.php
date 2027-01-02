@@ -2,7 +2,7 @@
 // Vérifie que le serveur peut faire tourner le wiki. À supprimer ensuite.
 header('Content-Type: text/plain; charset=utf-8');
 header('Cache-Control: no-store');
-echo 'PHP ' . PHP_VERSION . (version_compare(PHP_VERSION, '7.2', '>=') ? " : OK\n" : " : trop ancien (7.2 minimum)\n");
+echo 'PHP ' . PHP_VERSION . (version_compare(PHP_VERSION, '8.1', '>=') ? " : OK\n" : " : trop ancien (8.1 minimum)\n");
 $d = __DIR__ . '/data';
 echo 'Dossier data/ : ' . (is_writable($d) && is_writable($d . '/historique') ? 'modifiable : OK' : 'NON modifiable : vérifie les droits d'écriture du compte PHP sur data/') . "\n";
 echo 'Dossier uploads/ : ' . (is_writable(__DIR__ . '/uploads') ? 'modifiable : OK' : 'NON modifiable : vérifie les droits d'écriture du compte PHP sur uploads/') . "\n";
