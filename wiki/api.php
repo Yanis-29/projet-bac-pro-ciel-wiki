@@ -1,6 +1,6 @@
 <?php
-// API du wiki : lecture et écriture libres (seul le nom de l'auteur est demandé) ;
-// les actions d'administration sont protégées par le code propriétaire (haché dans data/codes.php).
+// API du wiki collaboratif : les propositions sont soumises à relecture par défaut.
+// Les actions d'administration et la restauration sont protégées par le code propriétaire.
 date_default_timezone_set('Europe/Paris');
 ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=utf-8');
