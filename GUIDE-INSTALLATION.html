@@ -193,7 +193,7 @@ chown www-data:www-data /var/www/html/wiki/setup.php</pre><button type="button">
 </details>
 <details>
 <summary>Autre hébergeur (OVH, o2switch…)</summary>
-<p>Envoie le dossier <code>wiki</code> par FTP dans <code>www/</code> (PHP 7.2 ou plus). Si la page <code>test.php</code> signale « NON modifiable », donne les droits 775 (ou 777) à <code>data/</code>, <code>data/historique/</code> et <code>uploads/</code> dans ton client FTP. Sur Internet, mets le site en HTTPS.</p>
+<p>Envoie le dossier <code>wiki</code> par FTP dans <code>www/</code> (PHP 8.1 ou plus recommandé). Si la page <code>test.php</code> signale « NON modifiable », attribue au compte utilisé par PHP les droits d’écriture sur <code>data/</code>, <code>data/historique/</code> et <code>uploads/</code> (propriétaire ou groupe adapté, généralement 750 ou 770 selon l’hébergeur). Évite <code>777</code> : il donne l’écriture à tout le monde. Conserve les fichiers <code>.htaccess</code> fournis dans ces dossiers et active HTTPS.</p>
 </details>
 
 <h2>Dépannage</h2>
