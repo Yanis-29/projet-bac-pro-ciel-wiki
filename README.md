@@ -27,8 +27,8 @@ Le projet utilise des fichiers pour stocker les données et ne nécessite pas de
 Le Wiki doit être installé sur un serveur compatible avec PHP (par exemple Apache).
 
 1. Copier le dossier `wiki/` dans le répertoire web du serveur.
-2. Donner au serveur web les droits d'écriture sur `wiki/data/`, `wiki/data/historique/` et `wiki/uploads/`.
-3. Copier `outils/setup.php` dans le dossier `wiki/` du serveur.
+2. Donner au compte PHP les droits d'écriture sur `wiki/data/`, `wiki/data/historique/` et `wiki/uploads/`. Ne jamais utiliser `chmod 777`.
+3. Copier `outils/setup.php` dans le dossier `wiki/` du serveur. Le script refuse de remplacer un code déjà créé.
 4. Ouvrir `/wiki/setup.php` dans un navigateur et définir un code propriétaire personnel.
 5. Supprimer immédiatement `setup.php` du serveur.
 6. Ouvrir le Wiki à l'adresse `/wiki/`.
@@ -64,6 +64,8 @@ Le fichier [apercu.html](apercu.html) permet de tester une démonstration direct
 - Ne jamais publier de mot de passe, de code propriétaire ou de données personnelles.
 - Ne pas versionner les fichiers de données générés sur le serveur.
 - Supprimer `setup.php` du serveur après avoir créé le code propriétaire.
+- Les contributions sont mises en relecture par défaut sur une nouvelle installation ; le propriétaire peut modifier ce réglage.
+- La restauration des versions précédentes est réservée au propriétaire.
 
 ## Statut
 
