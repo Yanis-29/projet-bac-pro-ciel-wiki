@@ -1,0 +1,6 @@
+Options -Indexes
+
+# Uploaded media must never be treated as executable server-side code.
+<FilesMatch "\.(?i:php[0-9]?|phtml|phar|cgi|pl|py|sh|rb|jsp|asp|aspx)$">
+  Require all denied
+</FilesMatch>
