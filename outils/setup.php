@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($a !== $b) {
         $msg = 'Les deux saisies ne sont pas identiques.';
     } elseif (!is_writable(__DIR__ . '/data')) {
-        $msg = 'Dossier data/ non modifiable : exécute chmod -R 777 data sur le serveur.';
+        $msg = 'Dossier data/ non modifiable : vérifie que le compte PHP possède les droits d'écriture.';
     } else {
         file_put_contents($f, "<?php exit; ?>\n" . json_encode(['admin' => password_hash($a, PASSWORD_DEFAULT)]), LOCK_EX);
         echo '<p>Code enregistré. Supprime setup.php du serveur, puis ouvre le site.</p>';
