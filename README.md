@@ -64,6 +64,7 @@ Le fichier [apercu.html](apercu.html) permet de tester une démonstration direct
 - Ne jamais publier de mot de passe, de code propriétaire ou de données personnelles.
 - Ne pas versionner les fichiers de données générés sur le serveur.
 - Supprimer `setup.php` du serveur après avoir créé le code propriétaire.
+- Supprimer également `test.php` après avoir terminé les vérifications d'installation.
 - Les contributions sont mises en relecture par défaut sur une nouvelle installation ; le propriétaire peut modifier ce réglage.
 - La restauration des versions précédentes est réservée au propriétaire.
 
